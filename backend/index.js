@@ -8,6 +8,7 @@ import authUserMiddleware from "./middlewares/authUserMiddleware.js";
 
 dotenv.config();
 
+// Create an instance of the Express application
 const app = express();
 
 // Middleware
@@ -20,22 +21,21 @@ app.use(cookieParser());
 app.use("/user", userRouter);
 app.use("/msg", messageRouter);
 
-
+// Start the server and connect to the database
 const startServer = async ()=>{
     try{
-        
         await connectDB();
 
        app.listen(process.env.PORT,()=>{
         console.log(`Server has started listenting at port 3000 ${process.env.PORT}`);
        })
     }
-    catch(err){
-        console.log(err);
+    catch(error){
+        console.log(error);
     }
 }
 
-
+// Call the startServer function to initiate the server and database connection
 startServer();
 
 
