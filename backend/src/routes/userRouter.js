@@ -7,6 +7,6 @@ const userRouter = express.Router();
 userRouter.post("/login", login);
 userRouter.post("/logout", logout);
 userRouter.post("/signup", signup);
-userRouter.get("/profile", authUserMiddleware, profile);
+userRouter.get("/profile", authUserMiddleware, profile); // This route is protected and requires authentication
 
 export default userRouter;
