@@ -8,12 +8,17 @@ const userSchema = new mongoose.Schema({
   // User's display name
   name: {
     type: String,
-    required: true
+    required: true,
+    trim: true,
+    minlength: 3,
+    maxlength: 50
   },
 
   // User's age (optional)
   age: {
-    type: Number
+    type: Number,
+    min: 10,
+    max: 100
   },
 
   // Email must be unique for every account.

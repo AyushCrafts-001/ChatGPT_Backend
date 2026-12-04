@@ -1,6 +1,7 @@
 import User from "../models/userModel.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { signupValidator, loginValidator } from "../validators/userValidators.js";
 
 
 
@@ -26,12 +27,16 @@ const cookieOptions = {
 export const signup = async (req,res)=>{
     try {
         // Validate the request body
-        const {name, email, age, password} = req.body;
+        //syntax: schema.safeParse(data)
+        // The safeParse method returns an object with a success property and either data or error.
+        const validationResult = signupValidator.safeParse(req.body);
 
-        // Check if all required fields are provided
-        if(!name || !email || !age || !password){
-            return res.status(400).json({message: "All fields are required"});
+        if(!validationResult.success){
+            // If validation fails, return a 400 Bad Request response with the error message
+            return res.status(400).json({message: validationResult.error.issues[0].message});
         }
+
+        const {name, email, age, password} = validationResult.data;
 
         // Check if the user already exists
         const user = await User.findOne({email});
@@ -70,12 +75,14 @@ export const signup = async (req,res)=>{
 
 export const login = async (req,res)=>{
     try{
-        const {email, password} = req.body;
 
-        // Validate the request body
-        if(!email || !password){
-            return res.status(400).json({message: "Email and password are required"});
+        const validationResult = loginValidator.safeParse(req.body);
+
+        if(!validationResult.success){
+            return res.status(400).json({message: validationResult.error.issues[0].message});
         }
+
+        const {email, password} = validationResult.data;
 
         const existingUser = await User.findOne({email});
 
