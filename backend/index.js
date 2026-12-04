@@ -4,7 +4,7 @@ import dotenv from "dotenv"
 import userRouter from "./routes/userRouter";
 import messageRouter from "./routes/messageRouter";
 import cookieParser from "cookie-parser";
-import authUserMiddleware from "./middlewares/authUserMiddleware.js";
+import chatRouter from "./routes/chatRouter.js";
 
 dotenv.config();
 
@@ -18,8 +18,10 @@ app.use(cookieParser());
 
 
 // Routes 
+//syntax: app.use(path, router)
 app.use("/user", userRouter);
 app.use("/msg", messageRouter);
+app.use("/chat", chatRouter);
 
 // Start the server and connect to the database
 const startServer = async ()=>{
